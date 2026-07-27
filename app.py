@@ -215,18 +215,20 @@ def inventory_edit():
     metric = request.form.get("metric") or None
     expiry_date = request.form.get("expiry_date") or None
     id = request.form.get("id_edit")
+    user_id = session["user_id"]
     if not id:
         flash("An error has occured")
         return redirect("/inventory")
 
     with get_db() as connection:
         with connection.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cursor:
-            cursor.execute("UPDATE ingredients SET name = %(name)s, amount = %(amount)s, metric = %(metric)s, expiry_date = %(expiry_date)s WHERE id = %(id)s", {
+            cursor.execute("UPDATE ingredients SET name = %(name)s, amount = %(amount)s, metric = %(metric)s, expiry_date = %(expiry_date)s WHERE id = %(id)s AND user_id = %(user_id)s", {
                     "name":name,
                     "amount":amount,
                     "metric":metric,
                     "expiry_date":expiry_date,
-                    "id":id
+                    "id":id,
+                    "user_id":user_id
                     })
 
     return redirect("/inventory")
