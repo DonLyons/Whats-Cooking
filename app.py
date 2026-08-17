@@ -367,9 +367,9 @@ def settings():
                     
             session["api_key"] = request.form.get("api_key")
             flash("Success! Your details have been updated", "success")
-            return redirect("/settings")
+            return redirect("/inventory")
 
-        flash("Aw snap! Something went wrong. Please try logging in again.", "warning")
+        flash("Aw snap! Something went wrong. Please log out and back in before trying again.", "warning")
         return render_template("settings.html", api_key=session["api_key"])
     else:
         return render_template("settings.html", api_key=session.get("api_key"))
