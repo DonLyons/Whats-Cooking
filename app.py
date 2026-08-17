@@ -244,7 +244,7 @@ def inventory_bulk_add():
     # Get ingredient string
     ingredients = request.form.get("ingredients_input")
     if not ingredients:
-        flash("Could not add Ingredient. Please include ingredient information.")
+        flash("Could not add ingredient(s). Please include ingredient information.")
         return redirect("/inventory")
     
     # Format ingredients via Groq (handles variety in input better)
@@ -286,7 +286,7 @@ def inventory_bulk_add():
         ],
 
         # The language model.
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-120b"
     )
 
     # Extract feedback
@@ -472,7 +472,7 @@ def recipe():
         ],
 
         # The language model.
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-120b"
     )
 
     recipe_text = chat_completion.choices[0].message.content
